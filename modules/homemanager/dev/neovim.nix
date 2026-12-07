@@ -44,6 +44,8 @@ in {
       ];
     };
 
+    fonts.enable = lib.mkIf (cfg.pluginRequirements) true;
+
     home.packages = with pkgs;
       [
         git
@@ -51,6 +53,7 @@ in {
       ++ lib.optionals (cfg.pluginRequirements) [
         gcc
         ripgrep
+        fd
         tree-sitter
       ]
       ++ lib.optionals (cfg.lspRequirements) [
