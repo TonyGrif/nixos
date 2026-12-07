@@ -7,7 +7,8 @@
   cfg = config.coding;
 in {
   imports = [
-    ./textEditors.nix
+    ./neovim.nix
+    ./vscode.nix
     ./bash.nix
     ./fonts.nix
     ./jetbrains.nix
