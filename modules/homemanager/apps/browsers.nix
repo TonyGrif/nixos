@@ -24,7 +24,7 @@ in {
         enable = cfg.firefox.enable;
         configPath = ".mozilla/firefox";
         # Required for Wayland screen sharing (PipeWire screencast).
-        package = lib.mkIf cfg.firefox.enable (pkgs.wrapFirefox (pkgs.firefox-unwrapped.override {pipewireSupport = true;}) {});
+        package = pkgs.firefox;
       };
       chromium = lib.mkIf (cfg.chromium.enable) {
         enable = true;

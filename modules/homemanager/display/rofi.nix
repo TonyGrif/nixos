@@ -25,13 +25,14 @@ in {
   config = lib.mkIf cfg.enable {
     programs.rofi = {
       enable = true;
-      font = "${cfg.fontType} ${toString cfg.fontSize}";
-      terminal = lib.mkIf config.kitty.enable "kitty";
-      location = "center";
-      cycle = true;
-      modes = ["drun" "run" "window"];
 
-      extraConfig = {
+      settings = {
+        font = "${cfg.fontType} ${toString cfg.fontSize}";
+        terminal = lib.mkIf config.kitty.enable "kitty";
+        location = 0; # center
+        cycle = true;
+        modes = ["drun" "run" "window"];
+
         show-icons = true;
         drun-display-format = "{name}";
         display-drun = "Apps";
