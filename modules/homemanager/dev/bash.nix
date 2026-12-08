@@ -3,10 +3,10 @@
   config,
   ...
 }: let
-  cfg = config.bash;
+  cfg = config.dev.bash;
 in {
   options = {
-    bash = {
+    dev.bash = {
       enable = lib.mkEnableOption "Enable bash program";
       customization = lib.mkEnableOption "Enable bash shell customizations";
     };

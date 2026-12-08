@@ -118,14 +118,14 @@
     fontType = "JetBrainsMono Nerd Font Mono";
   };
 
-  coding = {
+  dev = {
     bash = {
       enable = true;
       customization = true;
     };
-    fonts = true;
-    claude.enable = true;
-    codex.enable = true;
+    fonts.enable = true;
+    agents.claude.enable = true;
+    agents.codex.enable = true;
   };
   work.enable = true;
 

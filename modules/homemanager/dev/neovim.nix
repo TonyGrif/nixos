@@ -37,7 +37,7 @@ in {
       ];
     };
 
-    fonts.enable = lib.mkIf (cfg.pluginRequirements) true;
+    dev.fonts.enable = lib.mkIf (cfg.pluginRequirements) true;
 
     home.packages = with pkgs;
       [

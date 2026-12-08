@@ -74,16 +74,14 @@
 
   emulation.enable = true;
 
-  coding = {
+  dev = {
     bash = {
       enable = true;
       customization = true;
     };
-    fonts = true;
-    jetbrains = {
-      pycharm = true;
-    };
-    codex.enable = true;
+    fonts.enable = true;
+    agents.claude.enable = true;
+    agents.codex.enable = true;
   };
 
   work.enable = true;

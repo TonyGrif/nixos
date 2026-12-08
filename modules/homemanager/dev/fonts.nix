@@ -3,12 +3,14 @@
   config,
   pkgs,
   ...
-}: {
+}: let
+  cfg = config.dev.fonts;
+in {
   options = {
-    fonts.enable = lib.mkEnableOption "Enable certain font packages";
+    dev.fonts.enable = lib.mkEnableOption "Enable certain font packages";
   };
 
-  config = lib.mkIf config.fonts.enable {
+  config = lib.mkIf cfg.enable {
     fonts.fontconfig.enable = true;
 
     home.packages = with pkgs; [
