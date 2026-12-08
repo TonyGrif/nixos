@@ -51,17 +51,6 @@
     libvirtd.enable = true;
   };
 
-  # ROCm compute for the RX 6800 XT (gfx1030)
-  hardware.amdgpu.opencl.enable = true;
-  systemd.tmpfiles.rules = [
-    "L+ /opt/rocm/hip - - - - ${pkgs.rocmPackages.clr}"
-  ];
-
-  environment.systemPackages = with pkgs; [
-    rocmPackages.rocminfo
-    rocmPackages.rocm-smi
-  ];
-
   gaming = {
     steam.enable = true;
     emulation = {
@@ -72,6 +61,17 @@
       xone.enable = true;
     };
   };
+
+  # ROCm compute for the RX 6800 XT (gfx1030)
+  hardware.amdgpu.opencl.enable = true;
+  systemd.tmpfiles.rules = [
+    "L+ /opt/rocm/hip - - - - ${pkgs.rocmPackages.clr}"
+  ];
+
+  environment.systemPackages = with pkgs; [
+    rocmPackages.rocminfo
+    rocmPackages.rocm-smi
+  ];
 
   system.stateVersion = "24.05";
 }
