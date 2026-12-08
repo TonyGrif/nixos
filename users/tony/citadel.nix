@@ -101,7 +101,6 @@
     termusic
     texliveFull
     nicotine-plus
-    pcsx2
   ];
 
   home = {

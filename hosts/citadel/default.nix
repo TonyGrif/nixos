@@ -58,13 +58,16 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    rpcs3Official
     rocmPackages.rocminfo
     rocmPackages.rocm-smi
   ];
 
   gaming = {
     steam.enable = true;
+    emulation = {
+      pcsx2.enable = true;
+      rpcs3.enable = true;
+    };
     controllers = {
       xone.enable = true;
     };
