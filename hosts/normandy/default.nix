@@ -8,6 +8,7 @@
 
     outputs.nixosModules
 
+    ../common.nix
     ./hardware-configuration.nix
     ./users.nix
   ];
