@@ -6,6 +6,8 @@
 }: {
   imports = [
     outputs.homeManagerModules
+
+    ../common.nix
   ];
 
   home = {
