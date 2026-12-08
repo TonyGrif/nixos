@@ -92,10 +92,11 @@
     libreoffice-fresh
     discord
     spotify
-    obsidian
+    unstable.obsidian
     zoom-us
 
     pavucontrol # Audio
+    keymapp # ZSA keyboard flashing
     yazi # TUI File Manager
     wl-clipboard # Clip
 

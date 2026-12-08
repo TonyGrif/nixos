@@ -131,7 +131,7 @@
     tmux
     discord
     spotify
-    obsidian
+    unstable.obsidian
 
     # Create separate modules
     pavucontrol

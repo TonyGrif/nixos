@@ -64,6 +64,9 @@
     };
   };
 
+  # Udev rules for flashing the ZSA Voyager
+  hardware.keyboard.zsa.enable = true;
+
   # ROCm compute for the RX 6800 XT (gfx1030)
   hardware.amdgpu.opencl.enable = true;
   systemd.tmpfiles.rules = [
