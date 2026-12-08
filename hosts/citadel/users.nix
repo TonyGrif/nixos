@@ -18,4 +18,14 @@ in {
     ];
     packages = [pkgs.home-manager];
   };
+
+  # Set the password by hand after the first rebuild: `sudo passwd leyda`
+  users.users.leyda = {
+    isNormalUser = true;
+    description = "Leyda";
+    extraGroups = ifTheyExist [
+      "networkmanager"
+    ];
+    packages = [pkgs.home-manager];
+  };
 }
