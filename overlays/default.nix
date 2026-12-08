@@ -2,11 +2,11 @@
   unstable-packages = final: _prev: {
     rpcs3Official = final.stdenvNoCC.mkDerivation rec {
       pname = "rpcs3";
-      version = "0.0.41-19510";
+      version = "0.0.44-20697";
 
       src = final.fetchurl {
-        url = "https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-42242b3c430934c1ee47c1406919658c96c6f579/rpcs3-v0.0.41-19510-42242b3c_linux64.AppImage";
-        sha256 = "cad199134c9c29457736bf96c08e4ea2bd9b62c0dbf374313db9be8e229bcd34";
+        url = "https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-b42e424bfda29b12c35a9f7f704d5a4edb304e01/rpcs3-v0.0.44-20697-b42e424b_linux64.AppImage";
+        sha256 = "292bd6aade490c8a3aba84e588bf9b5d272a8bf0c852e30fe4205fc85134ccdf";
       };
 
       nativeBuildInputs = [
@@ -54,6 +54,12 @@
         makeWrapper $out/share/${pname}/${pname}.AppImage $out/bin/rpcs3 \
           --prefix PATH : /run/wrappers/bin \
           --prefix LD_LIBRARY_PATH : ${runtimeLibraryPath}
+
+        # Expose the bundled desktop entry and icons to launchers. The image
+        # is DwarFS, which appimageTools can't unpack, so it extracts itself.
+        $out/share/${pname}/${pname}.AppImage --appimage-extract > /dev/null
+        install -Dm644 -t $out/share/applications AppDir/usr/share/applications/rpcs3.desktop
+        cp -r --no-preserve=mode AppDir/usr/share/icons $out/share/icons
 
         runHook postInstall
       '';
