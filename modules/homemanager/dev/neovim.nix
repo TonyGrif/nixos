@@ -58,6 +58,7 @@ in {
       ]
       ++ lib.optionals (cfg.lspRequirements) [
         lua-language-server
+        nixd
         texlab
         pyright
         tinymist
