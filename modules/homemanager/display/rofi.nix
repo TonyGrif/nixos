@@ -3,11 +3,11 @@
   lib,
   ...
 }: let
-  cfg = config.rofi;
+  cfg = config.display.rofi;
   inherit (config.lib.formats.rasi) mkLiteral;
 in {
   options = {
-    rofi = {
+    display.rofi = {
       enable = lib.mkEnableOption "Enable rofi launcher home-manager module";
       fontSize = lib.mkOption {
         type = lib.types.int;
@@ -28,7 +28,7 @@ in {
 
       settings = {
         font = "${cfg.fontType} ${toString cfg.fontSize}";
-        terminal = lib.mkIf config.kitty.enable "kitty";
+        terminal = lib.mkIf config.display.kitty.enable "kitty";
         location = 0; # center
         cycle = true;
         modes = ["drun" "run" "window"];

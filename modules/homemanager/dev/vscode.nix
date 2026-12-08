@@ -4,10 +4,10 @@
   pkgs,
   ...
 }: let
-  cfg = config.textEditors.vscode;
+  cfg = config.dev.vscode;
 in {
   options = {
-    textEditors.vscode = {
+    dev.vscode = {
       enable = lib.mkEnableOption "Enable vscode fhs";
     };
   };

@@ -1,8 +1,8 @@
 {
   imports = [
     ./apps/browsers.nix
+    ./apps/work.nix
 
-    ./display/gnome.nix
     ./display/hyprland.nix
     ./display/kitty.nix
     ./display/rofi.nix
@@ -12,8 +12,5 @@
     ./dev/fonts.nix
     ./dev/neovim.nix
     ./dev/vscode.nix
-
-    ./gaming.nix
-    ./work.nix
   ];
 }

@@ -4,10 +4,10 @@
   pkgs,
   ...
 }: let
-  cfg = config.work;
+  cfg = config.apps.work;
 in {
   options = {
-    work = {
+    apps.work = {
       enable = lib.mkEnableOption "Enable work packages";
     };
   };

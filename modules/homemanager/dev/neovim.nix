@@ -4,10 +4,10 @@
   pkgs,
   ...
 }: let
-  cfg = config.textEditors.nvim;
+  cfg = config.dev.neovim;
 in {
   options = {
-    textEditors.nvim = {
+    dev.neovim = {
       enable = lib.mkEnableOption "Enable neovim";
       pluginRequirements = lib.mkEnableOption "Enable plugin requirements";
       lspRequirements = lib.mkEnableOption "Enable LSP requirements";

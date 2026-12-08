@@ -25,66 +25,60 @@
     };
   };
 
-  browsers = {
-    chromium = {
-      enable = true;
-      extensions = true;
+  apps = {
+    browsers = {
+      chromium = {
+        enable = true;
+        extensions = true;
+      };
+      firefox.enable = true;
     };
-    firefox.enable = true;
+    work.enable = true;
   };
-
-  textEditors = {
-    nvim = {
-      enable = true;
-      pluginRequirements = true;
-      lspRequirements = true;
-    };
-    vscode = {
-      enable = true;
-    };
-  };
-
-  gnome = {
-    keybindings = true;
-  };
-
-  hyprland = {
-    enable = true;
-    monitors = [
-      {
-        output = "DP-3";
-        mode = "3840x2160@144";
-        position = "0x0";
-        scale = 2;
-      }
-    ];
-  };
-
-  kitty = {
-    enable = true;
-    fontSize = 14;
-    fontType = "JetBrainsMono Nerd Font Mono";
-  };
-
-  rofi = {
-    enable = true;
-    fontSize = 14;
-    fontType = "JetBrainsMono Nerd Font Mono";
-  };
-
-  emulation.enable = true;
 
   dev = {
+    agents = {
+      claude.enable = true;
+      codex.enable = true;
+    };
     bash = {
       enable = true;
       customization = true;
     };
     fonts.enable = true;
-    agents.claude.enable = true;
-    agents.codex.enable = true;
+    neovim = {
+      enable = true;
+      pluginRequirements = true;
+      lspRequirements = true;
+    };
+    vscode.enable = true;
   };
 
-  work.enable = true;
+  display = {
+    hyprland = {
+      enable = true;
+      monitors = [
+        {
+          output = "DP-3";
+          mode = "3840x2160@144";
+          position = "0x0";
+          scale = 2;
+        }
+      ];
+    };
+
+    kitty = {
+      enable = true;
+      fontSize = 14;
+      fontType = "JetBrainsMono Nerd Font Mono";
+    };
+
+    rofi = {
+      enable = true;
+      fontSize = 14;
+      fontType = "JetBrainsMono Nerd Font Mono";
+    };
+  };
 
   programs.lazydocker.enable = true;
 

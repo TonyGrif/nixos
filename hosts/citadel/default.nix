@@ -57,6 +57,7 @@
     steam.enable = true;
     emulation = {
       pcsx2.enable = true;
+      retroarch.enable = true;
       rpcs3.enable = true;
     };
     controllers = {

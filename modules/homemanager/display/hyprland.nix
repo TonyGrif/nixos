@@ -5,7 +5,7 @@
   inputs,
   ...
 }: let
-  cfg = config.hyprland;
+  cfg = config.display.hyprland;
   noctalia = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.noctalia;
   noctaliaCmd = lib.getExe noctalia;
   rofiCmd = lib.getExe config.programs.rofi.finalPackage;
@@ -46,7 +46,7 @@ in {
   ];
 
   options = {
-    hyprland = {
+    display.hyprland = {
       enable = lib.mkEnableOption "Enable hyprland home-manager module";
       monitors = lib.mkOption {
         type = lib.types.listOf (lib.types.attrsOf lib.types.anything);
@@ -126,7 +126,7 @@ in {
     };
 
     # $mod, D launches rofi, so make sure the rofi module is on.
-    rofi.enable = lib.mkDefault true;
+    display.rofi.enable = lib.mkDefault true;
 
     home.activation.createNoctaliaWallpaperDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
       mkdir -p ${lib.escapeShellArg wallpaperDir}

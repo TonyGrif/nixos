@@ -4,10 +4,10 @@
   pkgs,
   ...
 }: let
-  cfg = config.browsers;
+  cfg = config.apps.browsers;
 in {
   options = {
-    browsers = {
+    apps.browsers = {
       firefox = {
         enable = lib.mkEnableOption "Enable firefox module";
       };

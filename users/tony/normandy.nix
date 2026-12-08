@@ -24,110 +24,108 @@
       email = "TonyGriffin2000@gmail.com";
     };
   };
-  gnome = {
-    keybindings = true;
-  };
 
-  browsers = {
-    chromium = {
-      enable = true;
-      extensions = true;
+  apps = {
+    browsers = {
+      chromium = {
+        enable = true;
+        extensions = true;
+      };
+      firefox.enable = true;
     };
-    firefox.enable = true;
-  };
-
-  textEditors = {
-    nvim = {
-      enable = true;
-      pluginRequirements = true;
-      lspRequirements = true;
-    };
-    vscode = {
-      enable = true;
-    };
-  };
-
-  hyprland = {
-    enable = true;
-    monitors = [
-      {
-        output = "eDP-1";
-        mode = "1920x1080@60";
-        position = "0x0";
-        scale = 1;
-      }
-      {
-        output = "HDMI-A-1";
-        mode = "1920x1080@74.97";
-        position = "1920x0";
-        scale = 1;
-      }
-    ];
-    workspaces = [
-      {
-        workspace = "1";
-        monitor = "HDMI-A-1";
-        default = true;
-      }
-      {
-        workspace = "2";
-        monitor = "HDMI-A-1";
-      }
-      {
-        workspace = "3";
-        monitor = "HDMI-A-1";
-      }
-      {
-        workspace = "4";
-        monitor = "HDMI-A-1";
-      }
-      {
-        workspace = "5";
-        monitor = "HDMI-A-1";
-      }
-      {
-        workspace = "6";
-        monitor = "HDMI-A-1";
-      }
-      {
-        workspace = "7";
-        monitor = "HDMI-A-1";
-      }
-      {
-        workspace = "8";
-        monitor = "eDP-1";
-        default = true;
-      }
-      {
-        workspace = "9";
-        monitor = "eDP-1";
-        default = true;
-      }
-    ];
-  };
-
-  kitty = {
-    enable = true;
-    fontSize = 14;
-    fontType = "JetBrainsMono Nerd Font Mono";
-  };
-
-  rofi = {
-    enable = true;
-    fontSize = 14;
-    fontType = "JetBrainsMono Nerd Font Mono";
+    work.enable = true;
   };
 
   dev = {
+    agents = {
+      claude.enable = true;
+      codex.enable = true;
+    };
     bash = {
       enable = true;
       customization = true;
     };
     fonts.enable = true;
-    agents.claude.enable = true;
-    agents.codex.enable = true;
+    neovim = {
+      enable = true;
+      pluginRequirements = true;
+      lspRequirements = true;
+    };
+    vscode.enable = true;
   };
-  work.enable = true;
+
+  display = {
+    hyprland = {
+      enable = true;
+      monitors = [
+        {
+          output = "eDP-1";
+          mode = "1920x1080@60";
+          position = "0x0";
+          scale = 1;
+        }
+        {
+          output = "HDMI-A-1";
+          mode = "1920x1080@74.97";
+          position = "1920x0";
+          scale = 1;
+        }
+      ];
+      workspaces = [
+        {
+          workspace = "1";
+          monitor = "HDMI-A-1";
+          default = true;
+        }
+        {
+          workspace = "2";
+          monitor = "HDMI-A-1";
+        }
+        {
+          workspace = "3";
+          monitor = "HDMI-A-1";
+        }
+        {
+          workspace = "4";
+          monitor = "HDMI-A-1";
+        }
+        {
+          workspace = "5";
+          monitor = "HDMI-A-1";
+        }
+        {
+          workspace = "6";
+          monitor = "HDMI-A-1";
+        }
+        {
+          workspace = "7";
+          monitor = "HDMI-A-1";
+        }
+        {
+          workspace = "8";
+          monitor = "eDP-1";
+          default = true;
+        }
+        {
+          workspace = "9";
+          monitor = "eDP-1";
+          default = true;
+        }
+      ];
+    };
+
+    kitty = {
+      enable = true;
+      fontSize = 14;
+      fontType = "JetBrainsMono Nerd Font Mono";
+    };
+
+    rofi = {
+      enable = true;
+      fontSize = 14;
+      fontType = "JetBrainsMono Nerd Font Mono";
+    };
+  };
 
   home.packages = with pkgs; [
     tmux

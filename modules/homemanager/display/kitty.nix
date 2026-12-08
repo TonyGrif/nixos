@@ -3,10 +3,10 @@
   lib,
   ...
 }: let
-  cfg = config.kitty;
+  cfg = config.display.kitty;
 in {
   options = {
-    kitty = {
+    display.kitty = {
       enable = lib.mkEnableOption "Enable kitty terminal home-manager module";
       fontSize = lib.mkOption {
         type = lib.types.int;
