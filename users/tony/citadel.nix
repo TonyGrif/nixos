@@ -49,7 +49,12 @@
   hyprland = {
     enable = true;
     monitors = [
-      "DP-3, 3840x2160@144, 0x0, 2"
+      {
+        output = "DP-3";
+        mode = "3840x2160@144";
+        position = "0x0";
+        scale = 2;
+      }
     ];
   };
 

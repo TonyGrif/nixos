@@ -13,6 +13,33 @@
   playerctl = lib.getExe pkgs.playerctl;
   xrdb = lib.getExe' pkgs.xorg.xrdb "xrdb";
   wallpaperDir = "${config.home.homeDirectory}/Pictures/Wallpapers";
+
+  # Helpers for Hyprland's Lua config
+  lua = lib.generators.mkLuaInline;
+  toLua = lib.generators.toLua {multiline = false;};
+  dsp = name: args: lua "hl.dsp.${name}(${lib.optionalString (args != null) (toLua args)})";
+  exec = dsp "exec_cmd";
+  bindWith = opts: keys: dispatcher: {_args = [keys dispatcher opts];};
+  bind = keys: dispatcher: {_args = [keys dispatcher];};
+  bindLocked = bindWith {locked = true;};
+  bindLockedRepeat = bindWith {
+    locked = true;
+    repeating = true;
+  };
+  bindMouse = bindWith {mouse = true;};
+  mod = "SUPER";
+
+  startupCommands = [
+    noctaliaCmd
+    # force_zero_scaling (below) stops Hyprland from scaling XWayland
+    # clients, which fixes games being capped at a downscaled logical
+    # resolution, but leaves XWayland with no DPI awareness at all, so
+    # X11/XWayland apps (e.g. Steam) default to 96 DPI and render
+    # microscopically on a 4k panel. Xft.dpi is the one DPI signal
+    # XWayland/X11 clients read uniformly, so set it to match the
+    # monitor scale (2x): 96 * 2 = 192.
+    "sh -c 'echo \"Xft.dpi: 192\" | ${xrdb} -merge -'"
+  ];
 in {
   imports = [
     inputs.noctalia.homeModules.default
@@ -22,14 +49,21 @@ in {
     hyprland = {
       enable = lib.mkEnableOption "Enable hyprland home-manager module";
       monitors = lib.mkOption {
-        type = lib.types.listOf lib.types.str;
-        default = ["DP-3, 3840x2160@144, 0x0, 1"];
-        description = "Hyprland monitor configuration strings (name, resolution@hz, position, scale)";
+        type = lib.types.listOf (lib.types.attrsOf lib.types.anything);
+        default = [
+          {
+            output = "DP-3";
+            mode = "3840x2160@144";
+            position = "0x0";
+            scale = 1;
+          }
+        ];
+        description = "Hyprland monitors, each passed to hl.monitor (output, mode, position, scale)";
       };
       workspaces = lib.mkOption {
-        type = lib.types.listOf lib.types.str;
+        type = lib.types.listOf (lib.types.attrsOf lib.types.anything);
         default = [];
-        description = "Hyprland workspace rules (e.g. \"1, monitor:HDMI-A-1, default:true\")";
+        description = "Hyprland workspace rules, each passed to hl.workspace_rule (e.g. { workspace = \"1\"; monitor = \"HDMI-A-1\"; default = true; })";
       };
     };
   };
@@ -100,149 +134,144 @@ in {
 
     wayland.windowManager.hyprland = {
       enable = true;
-      configType = "hyprlang";
+      configType = "lua"; # Hyprland 0.57 no longer reads hyprland.conf
       package = null; # installed at system level via display.windowManagers.hyprland
 
       settings = {
-        exec-once = [
-          noctaliaCmd
-          # force_zero_scaling (below) stops Hyprland from scaling XWayland
-          # clients, which fixes games being capped at a downscaled logical
-          # resolution, but leaves XWayland with no DPI awareness at all, so
-          # X11/XWayland apps (e.g. Steam) default to 96 DPI and render
-          # microscopically on a 4k panel. Xft.dpi is the one DPI signal
-          # XWayland/X11 clients read uniformly, so set it to match the
-          # monitor scale (2x): 96 * 2 = 192.
-          "sh -c 'echo \"Xft.dpi: 192\" | ${xrdb} -merge -'"
+        on._args = [
+          "hyprland.start"
+          (lua ''
+            function()
+            ${lib.concatMapStringsSep "\n" (cmd: "  hl.exec_cmd(${toLua cmd})") startupCommands}
+            end'')
         ];
 
         monitor = cfg.monitors;
-        workspace = cfg.workspaces;
+        workspace_rule = cfg.workspaces;
 
-        xwayland = {
-          force_zero_scaling = true;
-        };
-
-        input = {
-          kb_layout = "us";
-          follow_mouse = 1;
-          touchpad = {
-            natural_scroll = true;
+        config = {
+          xwayland = {
+            force_zero_scaling = true;
           };
-        };
 
-        cursor = {
-          inactive_timeout = 5;
-        };
+          input = {
+            kb_layout = "us";
+            follow_mouse = 1;
+            touchpad = {
+              natural_scroll = true;
+            };
+          };
 
-        general = {
-          gaps_in = 4;
-          gaps_out = 8;
-          border_size = 3;
-          layout = "dwindle";
-        };
+          cursor = {
+            inactive_timeout = 5;
+          };
 
-        decoration = {
-          rounding = 8;
-          blur = {
+          general = {
+            gaps_in = 4;
+            gaps_out = 8;
+            border_size = 3;
+            layout = "dwindle";
+          };
+
+          decoration = {
+            rounding = 8;
+            blur = {
+              enabled = true;
+              size = 6;
+              passes = 2;
+            };
+          };
+
+          animations = {
             enabled = true;
-            size = 6;
-            passes = 2;
+          };
+
+          dwindle = {
+            preserve_split = true;
           };
         };
 
-        animations = {
-          enabled = true;
-        };
+        bind =
+          [
+            # Launchers
+            (bind "${mod} + Space" (exec "kitty"))
+            (bind "${mod} + D" (exec "${rofiCmd} -show drun"))
+            (bind "${mod} + minus" (exec "${noctaliaCmd} msg panel-toggle launcher"))
+            (bind "${mod} + SHIFT + S" (exec "${noctaliaCmd} msg settings-toggle"))
+            (bind "${mod} + C" (exec "${noctaliaCmd} msg panel-toggle control-center"))
+            (bind "${mod} + N" (exec "${noctaliaCmd} msg panel-toggle control-center notifications"))
+            (bind "${mod} + SHIFT + N" (exec "${noctaliaCmd} msg notification-dnd-toggle"))
+            #(bind "${mod} + CTRL + N" (exec "${noctaliaCmd} msg notification-clear-active"))
+            (bind "${mod} + CTRL + N" (exec "${noctaliaCmd} msg notification-clear-history"))
+            (bind "${mod} + M" (exec "${noctaliaCmd} msg panel-toggle session"))
+            (bind "${mod} + W" (exec "${noctaliaCmd} msg panel-toggle wallpaper"))
+            (bind "${mod} + Q" (dsp "window.close" null))
+            (bind "${mod} + F" (dsp "window.fullscreen" null))
+            (bind "${mod} + V" (dsp "window.float" {action = "toggle";}))
 
-        dwindle = {
-          preserve_split = true;
-        };
+            # Screenshot
+            (bind "${mod} + P" (exec "${noctaliaCmd} msg screenshot-fullscreen"))
+            (bind "${mod} + CTRL + P" (exec "${noctaliaCmd} msg screenshot-region"))
 
-        "$mod" = "SUPER";
+            # Audio
+            (bindLockedRepeat "XF86AudioRaiseVolume" (exec "${wpctl} set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"))
+            (bindLockedRepeat "XF86AudioLowerVolume" (exec "${wpctl} set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+            (bindLocked "XF86AudioMute" (exec "${wpctl} set-mute @DEFAULT_AUDIO_SINK@ toggle"))
+            (bindLocked "XF86AudioMicMute" (exec "${wpctl} set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
+            (bindLocked "XF86AudioPlay" (exec "${playerctl} play-pause"))
+            (bindLocked "XF86AudioPause" (exec "${playerctl} play-pause"))
+            (bindLocked "XF86AudioNext" (exec "${playerctl} next"))
+            (bindLocked "XF86AudioPrev" (exec "${playerctl} previous"))
+            (bindLocked "XF86AudioRepeat" (exec "${playerctl} loop Track"))
 
-        bind = [
-          # Launchers
-          "$mod, Space, exec, kitty"
-          "$mod, D, exec, ${rofiCmd} -show drun"
-          "$mod, minus, exec, ${noctaliaCmd} msg panel-toggle launcher"
-          "$mod SHIFT, S, exec, ${noctaliaCmd} msg settings-toggle"
-          "$mod, C, exec, ${noctaliaCmd} msg panel-toggle control-center"
-          "$mod, N, exec, ${noctaliaCmd} msg panel-toggle control-center notifications"
-          "$mod SHIFT, N, exec, ${noctaliaCmd} msg notification-dnd-toggle"
-          #"$mod CTRL, N, exec, ${noctaliaCmd} msg notification-clear-active"
-          "$mod CTRL, N, exec, ${noctaliaCmd} msg notification-clear-history"
-          "$mod, M, exec, ${noctaliaCmd} msg panel-toggle session"
-          "$mod, W, exec, ${noctaliaCmd} msg panel-toggle wallpaper"
-          "$mod, Q, killactive"
-          "$mod, F, fullscreen"
-          "$mod, V, togglefloating"
-
-          # Focus
-          "$mod, H, movefocus, l"
-          "$mod, L, movefocus, r"
-          "$mod, K, movefocus, u"
-          "$mod, J, movefocus, d"
-
-          # Move windows
-          "$mod SHIFT, H, movewindow, l"
-          "$mod SHIFT, L, movewindow, r"
-          "$mod SHIFT, K, movewindow, u"
-          "$mod SHIFT, J, movewindow, d"
-
-          # Resize windows
-          "$mod CTRL, H, resizeactive, -40 0"
-          "$mod CTRL, L, resizeactive, 40 0"
-          "$mod CTRL, K, resizeactive, 0 -40"
-          "$mod CTRL, J, resizeactive, 0 40"
-
+            # Move/resize windows by dragging
+            (bindMouse "${mod} + mouse:272" (dsp "window.drag" null))
+            (bindMouse "${mod} + mouse:273" (dsp "window.resize" null))
+          ]
+          # Focus, move and resize windows with vim keys
+          ++ lib.concatMap ({
+            key,
+            direction,
+            x,
+            y,
+          }: [
+            (bind "${mod} + ${key}" (dsp "focus" {inherit direction;}))
+            (bind "${mod} + SHIFT + ${key}" (dsp "window.move" {inherit direction;}))
+            (bind "${mod} + CTRL + ${key}" (dsp "window.resize" {
+              inherit x y;
+              relative = true;
+            }))
+          ]) [
+            {
+              key = "H";
+              direction = "left";
+              x = -40;
+              y = 0;
+            }
+            {
+              key = "L";
+              direction = "right";
+              x = 40;
+              y = 0;
+            }
+            {
+              key = "K";
+              direction = "up";
+              x = 0;
+              y = -40;
+            }
+            {
+              key = "J";
+              direction = "down";
+              x = 0;
+              y = 40;
+            }
+          ]
           # Workspaces
-          "$mod, 1, workspace, 1"
-          "$mod, 2, workspace, 2"
-          "$mod, 3, workspace, 3"
-          "$mod, 4, workspace, 4"
-          "$mod, 5, workspace, 5"
-          "$mod, 6, workspace, 6"
-          "$mod, 7, workspace, 7"
-          "$mod, 8, workspace, 8"
-          "$mod, 9, workspace, 9"
-
-          "$mod SHIFT, 1, movetoworkspace, 1"
-          "$mod SHIFT, 2, movetoworkspace, 2"
-          "$mod SHIFT, 3, movetoworkspace, 3"
-          "$mod SHIFT, 4, movetoworkspace, 4"
-          "$mod SHIFT, 5, movetoworkspace, 5"
-          "$mod SHIFT, 6, movetoworkspace, 6"
-          "$mod SHIFT, 7, movetoworkspace, 7"
-          "$mod SHIFT, 8, movetoworkspace, 8"
-          "$mod SHIFT, 9, movetoworkspace, 9"
-
-          # Screenshot
-          "$mod, P, exec, ${noctaliaCmd} msg screenshot-fullscreen"
-          "$mod CTRL, P, exec, ${noctaliaCmd} msg screenshot-region"
-        ];
-
-        bindel = [
-          # Audio
-          ", XF86AudioRaiseVolume, exec, ${wpctl} set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"
-          ", XF86AudioLowerVolume, exec, ${wpctl} set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-        ];
-
-        bindl = [
-          # Audio
-          ", XF86AudioMute, exec, ${wpctl} set-mute @DEFAULT_AUDIO_SINK@ toggle"
-          ", XF86AudioMicMute, exec, ${wpctl} set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-          ", XF86AudioPlay, exec, ${playerctl} play-pause"
-          ", XF86AudioPause, exec, ${playerctl} play-pause"
-          ", XF86AudioNext, exec, ${playerctl} next"
-          ", XF86AudioPrev, exec, ${playerctl} previous"
-          ", XF86AudioRepeat, exec, ${playerctl} loop Track"
-        ];
-
-        bindm = [
-          "$mod, mouse:272, movewindow"
-          "$mod, mouse:273, resizewindow"
-        ];
+          ++ lib.concatMap (i: [
+            (bind "${mod} + ${toString i}" (dsp "focus" {workspace = i;}))
+            (bind "${mod} + SHIFT + ${toString i}" (dsp "window.move" {workspace = i;}))
+          ]) (lib.range 1 9);
       };
     };
   };
