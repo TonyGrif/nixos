@@ -13,7 +13,7 @@ in {
   };
 
   config = {
-    dconf.settings = lib.optionals (cfg.keybindings) {
+    dconf.settings = lib.mkIf (cfg.keybindings) {
       "org/gnome/desktop/wm/keybindings" = {
         switch-to-workspace-1 = ["<Super>1"];
         switch-to-workspace-2 = ["<Super>2"];

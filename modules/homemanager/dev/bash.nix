@@ -19,12 +19,12 @@ in {
         gs = "git status";
         gl = "git log";
       };
-      initExtra = lib.optionals (cfg.customization) "eval \"$(starship init bash)\"";
+      initExtra = lib.optionalString (cfg.customization) "eval \"$(starship init bash)\"";
       bashrcExtra = ''
         export PATH="$HOME/.local/bin:$PATH"
       '';
     };
-    programs.starship = lib.optionals (cfg.customization) {
+    programs.starship = lib.mkIf (cfg.customization) {
       enable = true;
     };
   };
