@@ -4,10 +4,10 @@
   pkgs,
   ...
 }: let
-  cfg = config.services.libvirtd;
+  cfg = config.virt.libvirtd;
 in {
   options = {
-    services.libvirtd.enable = lib.mkEnableOption "Enable libvirtd for managing virtual machines";
+    virt.libvirtd.enable = lib.mkEnableOption "Enable libvirtd for managing virtual machines";
   };
 
   config = lib.mkIf cfg.enable {

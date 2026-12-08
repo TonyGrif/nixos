@@ -1,12 +1,13 @@
 {
   imports = [
+    ./bootloaders.nix
+
     ./display/displayManagers.nix
     ./display/desktopManagers.nix
     ./display/windowManagers.nix
 
-    ./system/bootloaders.nix
-    ./system/libvirtd.nix
-    ./system/services.nix
+    ./virt/docker.nix
+    ./virt/libvirtd.nix
 
     ./gaming/controllers.nix
     ./gaming/emulation.nix

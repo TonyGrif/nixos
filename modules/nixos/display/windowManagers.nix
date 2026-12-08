@@ -4,10 +4,10 @@
   pkgs,
   ...
 }: let
-  cfg = config.windowManagers;
+  cfg = config.display.windowManagers;
 in {
   options = {
-    windowManagers = {
+    display.windowManagers = {
       hyprland = {
         enable = lib.mkEnableOption "Enable hyprland module";
         kitty = lib.mkEnableOption "Enable kitty terminal";

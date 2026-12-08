@@ -101,7 +101,7 @@ in {
     wayland.windowManager.hyprland = {
       enable = true;
       configType = "hyprlang";
-      package = null; # installed at system level via windowManagers.hyprland
+      package = null; # installed at system level via display.windowManagers.hyprland
 
       settings = {
         exec-once = [

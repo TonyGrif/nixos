@@ -3,10 +3,10 @@
   config,
   ...
 }: let
-  cfg = config.displayManagers;
+  cfg = config.display.displayManagers;
 in {
   options = {
-    displayManagers = {
+    display.displayManagers = {
       gdm = {
         enable = lib.mkEnableOption "Enable gdm module";
         suspend = lib.mkOption {

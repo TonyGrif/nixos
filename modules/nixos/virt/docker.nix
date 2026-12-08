@@ -4,16 +4,14 @@
   pkgs,
   ...
 }: let
-  cfg = config.services;
+  cfg = config.virt.docker;
 in {
   options = {
-    services = {
-      docker.enable = lib.mkEnableOption "Enable Docker service for users in Docker group";
-    };
+    virt.docker.enable = lib.mkEnableOption "Enable Docker service for users in Docker group";
   };
 
-  config = {
-    virtualisation.docker = lib.mkIf (cfg.docker.enable) {
+  config = lib.mkIf cfg.enable {
+    virtualisation.docker = {
       enable = true;
       package = pkgs.docker_29;
       rootless = {

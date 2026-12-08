@@ -28,25 +28,27 @@
     };
   };
 
-  displayManagers = {
-    gdm = {
-      enable = true;
-      suspend = false;
+  display = {
+    displayManagers = {
+      gdm = {
+        enable = true;
+        suspend = false;
+      };
+    };
+
+    desktopManagers = {
+      gnome.enable = true;
+    };
+
+    windowManagers = {
+      hyprland = {
+        enable = true;
+        kitty = true;
+      };
     };
   };
 
-  desktopManagers = {
-    gnome.enable = true;
-  };
-
-  windowManagers = {
-    hyprland = {
-      enable = true;
-      kitty = true;
-    };
-  };
-
-  services = {
+  virt = {
     docker.enable = true;
     libvirtd.enable = true;
   };

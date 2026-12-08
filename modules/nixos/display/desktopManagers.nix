@@ -4,10 +4,10 @@
   pkgs,
   ...
 }: let
-  cfg = config.desktopManagers;
+  cfg = config.display.desktopManagers;
 in {
   options = {
-    desktopManagers = {
+    display.desktopManagers = {
       gnome = {
         enable = lib.mkEnableOption "Enable gnome module";
       };

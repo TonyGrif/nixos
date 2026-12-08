@@ -24,24 +24,26 @@
     };
   };
 
-  displayManagers = {
-    ly = {
-      enable = true;
+  display = {
+    displayManagers = {
+      ly = {
+        enable = true;
+      };
+    };
+
+    desktopManagers = {
+      gnome.enable = true;
+    };
+
+    windowManagers = {
+      hyprland = {
+        enable = true;
+        kitty = true;
+      };
     };
   };
 
-  desktopManagers = {
-    gnome.enable = true;
-  };
-
-  windowManagers = {
-    hyprland = {
-      enable = true;
-      kitty = true;
-    };
-  };
-
-  services = {
+  virt = {
     docker.enable = true;
   };
 
