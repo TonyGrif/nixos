@@ -2,17 +2,14 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }: let
   cfg = config.display.hyprland;
-  noctalia = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.noctalia;
-  noctaliaCmd = lib.getExe noctalia;
+  noctaliaCmd = lib.getExe config.programs.noctalia.package;
   rofiCmd = lib.getExe config.programs.rofi.finalPackage;
   wpctl = lib.getExe' pkgs.wireplumber "wpctl";
   playerctl = lib.getExe pkgs.playerctl;
   xrdb = lib.getExe' pkgs.xorg.xrdb "xrdb";
-  wallpaperDir = "${config.home.homeDirectory}/Pictures/Wallpapers";
 
   # Helpers for Hyprland's Lua config
   lua = lib.generators.mkLuaInline;
@@ -41,10 +38,6 @@
     "sh -c 'echo \"Xft.dpi: 192\" | ${xrdb} -merge -'"
   ];
 in {
-  imports = [
-    inputs.noctalia.homeModules.default
-  ];
-
   options = {
     display.hyprland = {
       enable = lib.mkEnableOption "Enable hyprland home-manager module";
@@ -73,64 +66,9 @@ in {
     # Disable HM's portal module to avoid duplicate user portal configuration/warnings.
     xdg.portal.enable = lib.mkForce false;
 
-    programs.noctalia = {
-      enable = true;
-      package = noctalia;
-      systemd.enable = false;
-
-      settings = {
-        bar.main = {
-          position = "top";
-          start = ["launcher" "wallpaper" "clock"];
-          center = ["workspaces"];
-          end = [
-            "media"
-            "tray"
-            "notifications"
-            "clipboard"
-            "network"
-            "bluetooth"
-            "volume"
-            "brightness"
-            "battery"
-            "control-center"
-            "session"
-          ];
-        };
-        widget.clock.format = "{:%a %b %d  %H:%M}";
-        # Noctalia has no toggle for the urgent (red) workspace highlight, so
-        # render urgent workspaces with the normal occupied color instead.
-        widget.workspaces.urgent_color = "secondary";
-        shell.screenshot = {
-          save_to_file = true;
-          directory = "${config.home.homeDirectory}/Pictures/Screenshots";
-          copy_to_clipboard = true;
-        };
-        wallpaper = {
-          enabled = true;
-          directory = wallpaperDir;
-        };
-        notification = {
-          filter_order = ["claude-code"];
-          # Claude Code notifies through kitty with the summary "Claude Code"
-          filter.claude-code = {
-            enabled = true;
-            match = "kitty";
-            match_content = "^Claude Code$";
-            show_toast = false;
-            save_history = false;
-            play_sound = false;
-          };
-        };
-      };
-    };
-
-    # $mod, D launches rofi, so make sure the rofi module is on.
+    # The keybinds below launch rofi and noctalia, so make sure both modules are on.
+    display.noctalia.enable = lib.mkDefault true;
     display.rofi.enable = lib.mkDefault true;
-
-    home.activation.createNoctaliaWallpaperDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      mkdir -p ${lib.escapeShellArg wallpaperDir}
-    '';
 
     wayland.windowManager.hyprland = {
       enable = true;

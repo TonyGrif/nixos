@@ -5,6 +5,7 @@
 
     ./display/hyprland.nix
     ./display/kitty.nix
+    ./display/noctalia.nix
     ./display/rofi.nix
 
     ./dev/agents.nix
