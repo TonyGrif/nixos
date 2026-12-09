@@ -24,15 +24,15 @@ in {
       plugins = lib.optionals (cfg.pluginRequirements) [
         (pkgs.unstable.vimPlugins.nvim-treesitter.withPlugins (p:
           with p; [
+            # Nix
+            nix
+            # Lua
             lua
             luadoc
-            latex
-            markdown
+            # Python
             python
-            toml
-            yaml
+            # Typst
             typst
-            bash
           ]))
       ];
     };
@@ -50,12 +50,15 @@ in {
         tree-sitter
       ]
       ++ lib.optionals (cfg.lspRequirements) [
+        # Lua
         lua-language-server
+        # Nix
         nixd
-        texlab
-        pyright
+        # Python
+        ruff
+        ty
+        # Typst
         tinymist
-        bash-language-server
       ];
   };
 }
