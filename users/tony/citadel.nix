@@ -7,14 +7,17 @@
     ./common.nix
   ];
 
-  display.hyprland.monitors = [
-    {
-      output = "DP-3";
-      mode = "3840x2160@144";
-      position = "0x0";
-      scale = 2;
-    }
-  ];
+  display.hyprland = {
+    monitors = [
+      {
+        output = "DP-3";
+        mode = "3840x2160@144";
+        position = "0x0";
+        scale = 2;
+      }
+    ];
+    xwaylandDpi = 192;
+  };
 
   programs.lazydocker.enable = true;
 
@@ -29,10 +32,7 @@
     texliveFull
   ];
 
-  home.file = {
-    ".ideavimrc".source = config.lib.file.mkOutOfStoreSymlink "/home/tony/nixos/dots/.ideavimrc";
-    ".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/home/tony/nixos/dots/.vimrc";
-  };
+  home.file.".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/home/tony/nixos/dots/.vimrc";
 
   home.stateVersion = "24.05";
 }

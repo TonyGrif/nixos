@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
+{config, ...}: {
   imports = [
     ./common.nix
   ];
@@ -64,10 +60,6 @@
       }
     ];
   };
-
-  home.packages = with pkgs; [
-    rofi
-  ];
 
   home.file.".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/home/tony/dotfiles/.vimrc";
 

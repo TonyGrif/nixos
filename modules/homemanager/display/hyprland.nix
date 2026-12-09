@@ -34,8 +34,8 @@
     # X11/XWayland apps (e.g. Steam) default to 96 DPI and render
     # microscopically on a 4k panel. Xft.dpi is the one DPI signal
     # XWayland/X11 clients read uniformly, so set it to match the
-    # monitor scale (2x): 96 * 2 = 192.
-    "sh -c 'echo \"Xft.dpi: 192\" | ${xrdb} -merge -'"
+    # monitor scale: 96 * scale (e.g. 192 at 2x).
+    "sh -c 'echo \"Xft.dpi: ${toString cfg.xwaylandDpi}\" | ${xrdb} -merge -'"
   ];
 in {
   options = {
@@ -43,20 +43,18 @@ in {
       enable = lib.mkEnableOption "Enable hyprland home-manager module";
       monitors = lib.mkOption {
         type = lib.types.listOf (lib.types.attrsOf lib.types.anything);
-        default = [
-          {
-            output = "DP-3";
-            mode = "3840x2160@144";
-            position = "0x0";
-            scale = 1;
-          }
-        ];
+        default = [];
         description = "Hyprland monitors, each passed to hl.monitor (output, mode, position, scale)";
       };
       workspaces = lib.mkOption {
         type = lib.types.listOf (lib.types.attrsOf lib.types.anything);
         default = [];
         description = "Hyprland workspace rules, each passed to hl.workspace_rule (e.g. { workspace = \"1\"; monitor = \"HDMI-A-1\"; default = true; })";
+      };
+      xwaylandDpi = lib.mkOption {
+        type = lib.types.int;
+        default = 96;
+        description = "Xft.dpi for XWayland apps, normally 96 times the monitor scale";
       };
     };
   };
