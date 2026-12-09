@@ -29,6 +29,7 @@
   } @ inputs: let
     inherit (self) outputs;
   in {
+    packages.x86_64-linux = import ./pkgs nixpkgs.legacyPackages.x86_64-linux;
     overlays = import ./overlays {inherit inputs;};
     nixosModules = ./modules/nixos;
     homeManagerModules = ./modules/homemanager;

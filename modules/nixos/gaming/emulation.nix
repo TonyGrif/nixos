@@ -23,7 +23,7 @@ in {
             sameboy # Gameboy
           ]))
       ]
-      # Official AppImage build, from overlays/default.nix
-      ++ lib.optionals cfg.rpcs3.enable [pkgs.rpcs3Official];
+      # Official prebuilt AppImage, from pkgs/rpcs3-appimage
+      ++ lib.optionals cfg.rpcs3.enable [pkgs.rpcs3AppImage];
   };
 }
