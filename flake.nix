@@ -31,8 +31,8 @@
   in {
     packages.x86_64-linux = import ./pkgs nixpkgs.legacyPackages.x86_64-linux;
     overlays = import ./overlays {inherit inputs;};
-    nixosModules = ./modules/nixos;
-    homeManagerModules = ./modules/homemanager;
+    nixosModules.default = ./modules/nixos;
+    homeModules.default = ./modules/homemanager;
 
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
 

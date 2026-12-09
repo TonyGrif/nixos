@@ -6,7 +6,7 @@
   imports = [
     inputs.hardware.nixosModules.lenovo-thinkpad-x1-6th-gen
 
-    outputs.nixosModules
+    outputs.nixosModules.default
 
     ../common.nix
     ./hardware-configuration.nix

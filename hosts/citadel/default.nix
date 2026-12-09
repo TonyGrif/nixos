@@ -9,7 +9,7 @@
     inputs.hardware.nixosModules.common-gpu-amd
     inputs.hardware.nixosModules.common-pc-ssd
 
-    outputs.nixosModules
+    outputs.nixosModules.default
 
     ../common.nix
     ./hardware-configuration.nix
