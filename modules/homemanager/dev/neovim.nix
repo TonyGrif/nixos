@@ -24,11 +24,13 @@ in {
       plugins = lib.optionals (cfg.pluginRequirements) [
         (pkgs.unstable.vimPlugins.nvim-treesitter.withPlugins (p:
           with p; [
-            # Nix
-            nix
             # Lua
             lua
             luadoc
+            # Markdown
+            markdown
+            # Nix
+            nix
             # Python
             python
             # Typst
@@ -52,6 +54,10 @@ in {
       ++ lib.optionals (cfg.lspRequirements) [
         # Lua
         lua-language-server
+        # Markdown
+        marksman
+        markdown-oxide
+        harper
         # Nix
         nixd
         # Python
