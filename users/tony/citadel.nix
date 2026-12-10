@@ -30,6 +30,7 @@
     unstable.uv
     conda
     texliveFull
+    zathura
   ];
 
   home.file.".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/home/tony/nixos/dots/.vimrc";

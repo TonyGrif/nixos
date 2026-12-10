@@ -24,6 +24,9 @@ in {
       plugins = lib.optionals (cfg.pluginRequirements) [
         (pkgs.unstable.vimPlugins.nvim-treesitter.withPlugins (p:
           with p; [
+            # Latex
+            latex
+            bibtex
             # Lua
             lua
             luadoc
@@ -52,6 +55,9 @@ in {
         tree-sitter
       ]
       ++ lib.optionals (cfg.lspRequirements) [
+        # Latex
+        texlab
+        ltex-ls-plus
         # Lua
         lua-language-server
         # Markdown
