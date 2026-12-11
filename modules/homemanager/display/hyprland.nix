@@ -141,6 +141,8 @@ in {
             (bind "${mod} + CTRL + N" (exec "${noctaliaCmd} msg notification-clear-history"))
             (bind "${mod} + M" (exec "${noctaliaCmd} msg panel-toggle session"))
             (bind "${mod} + W" (exec "${noctaliaCmd} msg panel-toggle wallpaper"))
+            (bind "${mod} + T" (exec "${noctaliaCmd} msg panel-toggle noctalia/timer:panel"))
+            (bind "${mod} + CTRL + T" (exec "${noctaliaCmd} msg plugin noctalia/timer:timer all cancel"))
             (bind "${mod} + Q" (dsp "window.close" null))
             (bind "${mod} + F" (dsp "window.fullscreen" null))
             (bind "${mod} + V" (dsp "window.float" {action = "toggle";}))

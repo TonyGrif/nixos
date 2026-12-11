@@ -27,7 +27,7 @@ in {
       settings = {
         bar.main = {
           position = "top";
-          start = ["launcher" "wallpaper" "clock"];
+          start = ["launcher" "wallpaper" "clock" "timer"];
           center = ["workspaces"];
           end = [
             "media"
@@ -44,6 +44,8 @@ in {
           ];
         };
         widget.clock.format = "{:%a %b %d  %H:%M}";
+        plugins.enabled = ["noctalia/timer"];
+        widget.timer.type = "noctalia/timer:bar";
         # Noctalia has no toggle for the urgent (red) workspace highlight, so
         # render urgent workspaces with the normal occupied color instead.
         widget.workspaces.urgent_color = "secondary";
