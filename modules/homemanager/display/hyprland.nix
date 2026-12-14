@@ -26,6 +26,17 @@
   bindMouse = bindWith {mouse = true;};
   mod = "SUPER";
 
+  # Windows allowed to switch the monitor into HDR when fullscreen. Each entry
+  # is a regex that must match the whole window class.
+  # TODO: add Jellyfin's window class here once it is installed on this system.
+  hdrClasses = [
+    "steam_app_.*" # Proton games
+    "(?i:gamescope)"
+    "(?i:.*pcsx2.*)"
+    "(?i:.*retroarch.*)"
+    "(?i:.*rpcs3.*)"
+  ];
+
   startupCommands = [
     noctaliaCmd
     # force_zero_scaling (below) stops Hyprland from scaling XWayland
@@ -85,6 +96,17 @@ in {
         monitor = cfg.monitors;
         workspace_rule = cfg.workspaces;
 
+        # With cm_auto_hdr on, Hyprland advertises HDR to fullscreen windows, and
+        # Chromium/Electron apps take it up even for SDR content, which blanks
+        # the screen while the monitor switches modes. Limit it to hdrClasses.
+        window_rule = [
+          {
+            name = "no-auto-hdr-except-games";
+            match.class = "negative:${lib.concatStringsSep "|" hdrClasses}";
+            no_auto_hdr = true;
+          }
+        ];
+
         config = {
           xwayland = {
             force_zero_scaling = true;
@@ -100,6 +122,10 @@ in {
 
           cursor = {
             inactive_timeout = 5;
+          };
+
+          render = {
+            cm_auto_hdr = 1; # restricted by the no-auto-hdr-except-games rule
           };
 
           general = {
