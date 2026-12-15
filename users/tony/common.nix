@@ -26,13 +26,9 @@
   };
 
   apps = {
-    browsers = {
-      chromium = {
-        enable = true;
-        extensions = true;
-      };
-      firefox.enable = true;
-    };
+    browsers.chromium.extensions = [
+      "dbepggeogbaibhgnhhndojpepiihcmeb" # Vimium
+    ];
     work.enable = true;
   };
 

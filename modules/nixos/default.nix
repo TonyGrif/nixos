@@ -2,6 +2,8 @@
   imports = [
     ./bootloaders.nix
 
+    ./apps/browsers.nix
+
     ./display/displayManagers.nix
     ./display/desktopManagers.nix
     ./display/windowManagers.nix

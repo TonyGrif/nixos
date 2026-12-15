@@ -48,6 +48,13 @@
     };
   };
 
+  apps = {
+    browsers = {
+      chromium.enable = true;
+      firefox.enable = true;
+    };
+  };
+
   virt = {
     docker.enable = true;
     libvirtd.enable = true;
