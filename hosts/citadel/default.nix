@@ -62,6 +62,7 @@
 
   gaming = {
     steam.enable = true;
+    heroic.enable = true;
     emulation = {
       pcsx2.enable = true;
       retroarch.enable = true;

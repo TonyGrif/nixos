@@ -13,6 +13,7 @@
 
     ./gaming/controllers.nix
     ./gaming/emulation.nix
+    ./gaming/heroic.nix
     ./gaming/steam.nix
   ];
 }
