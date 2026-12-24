@@ -9,6 +9,7 @@
     inputs.hardware.nixosModules.common-gpu-amd
     inputs.hardware.nixosModules.common-pc-ssd
 
+    inputs.artcraft.nixosModules.default
     outputs.nixosModules.default
 
     ../common.nix
@@ -86,6 +87,12 @@
     rocmPackages.rocminfo
     rocmPackages.rocm-smi
   ];
+
+  programs.artcraft = {
+    enable = true;
+    apps = [ "photocraft" "vectorcraft" "pdfcraft" "designcraft" ];
+    linkFonts = true;
+  };
 
   system.stateVersion = "24.05";
 }
