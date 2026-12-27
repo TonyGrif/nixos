@@ -1,6 +1,7 @@
 {
   imports = [
     ./apps/browsers.nix
+    ./apps/llm.nix
     ./apps/work.nix
 
     ./display/hyprland.nix

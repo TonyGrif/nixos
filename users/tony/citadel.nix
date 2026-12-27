@@ -19,6 +19,13 @@
     xwaylandDpi = 192;
   };
 
+  apps.llm = {
+    enable = true;
+    acceleration = "rocm";
+    contextLength = 32768;
+    webui.enable = true;
+  };
+
   programs.lazydocker.enable = true;
 
   home.packages = with pkgs; [
