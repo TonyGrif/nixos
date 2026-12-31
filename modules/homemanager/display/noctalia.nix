@@ -59,12 +59,10 @@ in {
           directory = wallpaperDir;
         };
         notification = {
-          filter_order = ["claude-code"];
-          # Claude Code notifies through kitty with the summary "Claude Code"
-          filter.claude-code = {
+          filter_order = ["kitty"];
+          filter.kitty = {
             enabled = true;
             match = "kitty";
-            match_content = "^Claude Code$";
             show_toast = false;
             save_history = false;
             play_sound = false;
