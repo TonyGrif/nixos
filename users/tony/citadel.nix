@@ -31,7 +31,6 @@
   programs.lazydocker.enable = true;
 
   home.packages = with pkgs; [
-    libreoffice-fresh
     zoom-us
 
     keymapp # ZSA keyboard flashing
