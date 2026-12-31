@@ -19,6 +19,8 @@
     xwaylandDpi = 192;
   };
 
+  dev.agents.pi.enable = true;
+
   apps.llm = {
     enable = true;
     acceleration = "rocm";
