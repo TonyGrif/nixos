@@ -4,6 +4,8 @@
     ./apps/llm.nix
     ./apps/work.nix
 
+    ./archiving/archivebox.nix
+
     ./display/hyprland.nix
     ./display/kitty.nix
     ./display/noctalia.nix

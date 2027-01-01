@@ -28,6 +28,8 @@
     webui.enable = true;
   };
 
+  archiving.archivebox.enable = true;
+
   programs.lazydocker.enable = true;
 
   home.packages = with pkgs; [
